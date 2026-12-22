@@ -1,0 +1,107 @@
+.history .copy p, .history .slide-motion > p:not(.expl), #memex .illustrated p {
+  font-size: 28px;
+  line-height: 1.22;
+}
+#memex .illustrated {
+  grid-template-columns: 1.6fr 1fr;
+}
+#memex img {
+  max-height: 260px;
+}
+#xanadu .illustrated {
+  grid-template-columns: 2.25fr 1fr;
+}
+#xanadu .copy p {
+  font-size: 26px;
+}
+#augment .illustrated {
+  grid-template-columns: 1.45fr 1fr;
+}
+#www .timeline {
+  padding: 0;
+  list-style: none;
+}
+#www .timeline li {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  padding: 8px 0;
+  border-top: 1px solid #ddd;
+  margin: 0;
+}
+#www time {
+  font-variant-numeric: tabular-nums;
+  color: var(--red);
+}
+[id^="what-is-www"] .slide-motion p {
+  font-size: 29px;
+}
+.definitions {
+  gap: 20px;
+}
+.definitions article {
+  display: grid;
+  grid-template-columns: 275px 1fr;
+  column-gap: 26px;
+  row-gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid #bbb;
+}
+.definitions h3 {
+  font-size: 30px;
+}
+.definitions p {
+  grid-column: 2;
+  font-size: 27px;
+  line-height: 1.2;
+}
+.stack {
+  list-style: none;
+}
+.stack li::first-letter {
+  font: 600 40px/1 var(--display);
+  color: var(--red);
+}
+#developers h1, #beyond-whatwg h1 {
+  font-size: 46px;
+}
+#frameworks .slide-motion li, #developers p, #component-design p {
+  font-size: 27px;
+  line-height: 1.2;
+}
+#roles table {
+  width: 100%;
+  font-size: 25px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+#roles th, #roles td {
+  text-align: left;
+  padding: 4px 18px;
+  border-bottom: 1px solid #bdbdbd;
+}
+#roles tbody th {
+  font-weight: 500;
+}
+#roles thead, #roles .optional {
+  background: #234879;
+  color: white;
+}
+#roles tr:nth-child(even) {
+  background-color: #f2f5f9;
+}
+#roles .focus {
+  color: #a00;
+}
+#roles th:nth-child(2), #roles td:nth-child(2) {
+  text-align: right;
+  padding-right: 70px;
+}
+[id^="integrating"] .illustrated {
+  grid-template-columns: 1fr 1fr;
+}
+[id^="integrating"] .copy p {
+  font-size: 29px;
+}
+#ai-coding .illustrated {
+  grid-template-columns: 1fr 1.2fr;
+}

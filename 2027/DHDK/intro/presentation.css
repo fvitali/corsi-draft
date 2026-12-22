@@ -1,0 +1,135 @@
+/* The coloured edge and vertical topic are part of the introductory lesson. */
+content-page {
+  --topic: "Introduction";
+  --label: #234879;
+  --edge: transparent;
+}
+content-page.organization {
+  --topic: "Organization";
+  --label: #a9530a;
+  --edge: #efad69;
+}
+content-page.lab {
+  --topic: "Laboratory & projects";
+  --label: #754d91;
+  --edge: #b7a3cb;
+}
+content-page.hygiene {
+  --topic: "Computational hygiene";
+  --label: #437020;
+  --edge: #adc783;
+}
+content-page .slide-motion::before {
+  content: var(--topic);
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  width: 720px;
+  left: 38px;
+  top: 420px;
+  text-align: center;
+  font: 500 23px/1.2 var(--body);
+  letter-spacing: .04em;
+  color: var(--label);
+}
+content-page .slide-motion::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 var(--brand-height);
+  border: 10px solid var(--edge);
+  pointer-events: none;
+}
+.blue {
+  color: #234879 !important;
+}
+#lecturer .quote, #tutor .ruled, #timetable .two-column-grid {
+  margin-block: 35px;
+}
+#timetable .ruled p {
+  font: 600 53px/1.15 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+#website .two-column-grid {
+  margin-top: 60px;
+}
+#website .slide-motion a {
+  font-size: 41px;
+}
+#grading strong {
+  display: block;
+  font: 600 76px/1.1 var(--display);
+}
+#grading .ruled {
+  margin-block: 12px;
+}
+#lmml .illustrated {
+  grid-template-columns: 2fr 3fr;
+}
+#exam .ruled {
+  gap: 8px;
+}
+#exam .expl {
+  margin-top: 10px;
+}
+.topic-map {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.topic {
+  position: relative;
+  padding: 18px 0;
+  border-top: 4px solid var(--red);
+}
+.topic h3 {
+  min-height: 82px;
+}
+.topic ul {
+  padding: 0;
+  list-style: none;
+}
+.topic li {
+  position: relative;
+  margin: 0;
+  font-size: 29px;
+  padding: 5px 0;
+  border-bottom: 1px solid #ddd;
+}
+.topic li + li {
+  margin: 0;
+}
+.topic:last-child {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 55px;
+  background: #f5f2ee;
+  padding: 26px;
+}
+.topic:last-child h3 {
+  min-height: 0;
+}
+.topic:last-child ul {
+  display: flex;
+  gap: 50px;
+}
+.topic:last-child li {
+  border: 0;
+}
+.elimination {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: url(images/excluded.svg) center / 100% 100% no-repeat;
+}
+.elimination.server {
+  top: 100px;
+  bottom: auto;
+  height: 56px;
+  right: 12%;
+}
+@media print {
+  [data-print-stage="0"] .elimination,
+  [data-print-stage="1"] .server {
+    display: none;
+  }
+}

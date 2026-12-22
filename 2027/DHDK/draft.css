@@ -1,0 +1,23 @@
+/* Included only in the working edition. */
+.slide:not(.title-slide)::after, .slide.title-slide > .slide-footer::after, .secondary-slide::after, .draft-mark {
+  content: "DRAFT - DO NOT USE";
+  position: absolute;
+  left: 50%;
+  bottom: 69px;
+  transform: translateX(-50%);
+  color: #a23a36;
+  opacity: .78;
+  font: 600 19px/1.1 var(--body);
+  letter-spacing: .09em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 4;
+}
+.secondary-slide::after {
+  bottom: 12px;
+}
+@media screen {
+  .slide.title-slide::after {
+    display: none;
+  }
+}
