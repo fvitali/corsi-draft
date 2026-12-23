@@ -31,9 +31,6 @@ content-page .slide-motion::before {
   letter-spacing: .04em;
   color: var(--label);
 }
-content-page:is(.organization, .lab, .hygiene) .slide-motion::before {
-  left: 79px;
-}
 content-page .slide-motion::after {
   content: "";
   position: absolute;
