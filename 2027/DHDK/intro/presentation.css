@@ -27,13 +27,12 @@ content-page .slide-motion::before {
   left: 38px;
   top: 420px;
   text-align: center;
-  font: 500 23px/1.2 var(--body);
+  font: 500 42px/1.2 var(--body);
   letter-spacing: .04em;
   color: var(--label);
 }
 content-page:is(.organization, .lab, .hygiene) .slide-motion::before {
   left: 79px;
-  font-size: 42px;
 }
 content-page .slide-motion::after {
   content: "";
