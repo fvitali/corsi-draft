@@ -32,8 +32,8 @@ content-page .slide-motion::before {
   color: var(--label);
 }
 content-page:is(.organization, .lab, .hygiene) .slide-motion::before {
-  left: 46px;
-  font-size: 32px;
+  left: 79px;
+  font-size: 42px;
 }
 content-page .slide-motion::after {
   content: "";
@@ -43,7 +43,7 @@ content-page .slide-motion::after {
   pointer-events: none;
 }
 content-page:is(.organization, .lab, .hygiene) .slide-motion::after {
-  border-width: 16px;
+  border-width: 48px;
 }
 .blue {
   color: #234879 !important;
