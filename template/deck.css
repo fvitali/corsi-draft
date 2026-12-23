@@ -241,6 +241,13 @@ button:focus-visible {
   transform:none;
 }
 
+/* Prevent unrevealed builds from flashing before slide initialization. */
+@media screen {
+  .step:not(.is-revealed) {
+    visibility: hidden;
+  }
+}
+
 /* thenHide outside .step: visible at first, gone after the first click. */
 .thenHide:not(.step) {
   transition:opacity .45s,visibility .45s;
