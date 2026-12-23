@@ -113,6 +113,7 @@
   function showSecondary(destination) {
     const pages = secondaryPages();
     if (closingSecondary || destination < 0 || destination >= pages.length) return;
+    document.dispatchEvent(new Event('deck-change'));
     secondaryIndex = destination;
     pages.forEach((page, j) => {
       page.hidden = j !== secondaryIndex;
@@ -294,7 +295,7 @@
     });
 
     step = all ? buildGroups().length : 0;
-    applyBuilds(all);
+    applyBuilds(all, true);
 
     count.textContent = (index + 1) + ' / ' + slides.length;
     history.replaceState(null, '', '#' + (index + 1));
@@ -333,7 +334,9 @@
 
   // Show the first `step` groups. A sticky note is shown only while its group
   // is the latest one, and never when the whole slide is shown at once.
-  function applyBuilds(all = false) {
+  function applyBuilds(all = false, entering = false) {
+    document.dispatchEvent(new Event('deck-change'));
+    slides[index].classList.toggle('at-slide-entry', entering);
     buildGroups().forEach((group, g) => group.forEach(element => {
       const isNote = element.classList.contains('sticky');
       const latest = g === step - 1;
@@ -373,9 +376,15 @@
       return;
     }
     if (dismissNotes()) return;
-    if (step < buildGroups().length) {
+    const groups = buildGroups();
+    if (step < groups.length) {
       step++;
       applyBuilds();
+      // Only forward builds open activities, never a jump or a backward step.
+      slides[index].dispatchEvent(new CustomEvent('deck-step', {
+        bubbles: true,
+        detail: { group: groups[step - 1] }
+      }));
     }
     else if (index < slides.length - 1) show(index + 1);
   }
@@ -408,17 +417,27 @@
   }
 
   addEventListener('keydown', event => {
+    const editing = event.target.closest('input,textarea,select,[contenteditable=true]');
+    if (!editing && [' ', 'ArrowRight', 'ArrowDown', 'PageDown'].includes(event.key)) {
+      event.preventDefault();
+      next();
+      return;
+    }
+    if (!editing && event.key === 'PageUp') {
+      event.preventDefault();
+      prev();
+      return;
+    }
+    if (!editing && ['ArrowLeft', 'ArrowUp'].includes(event.key)) {
+      event.preventDefault();
+      if (secondary) showSecondary(secondaryIndex - 1);
+      else if (index > 0) show(index - 1, true);
+      return;
+    }
     if (secondary) {
       if (event.key.toLowerCase() === 'x' || event.key === 'Escape') {
         event.preventDefault();
         closeSecondary();
-        return;
-      }
-      if (['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown', 'PageUp', 'PageDown'].includes(event.key)) {
-        event.preventDefault();
-        const direction = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key) ? -1 : 1;
-        if (direction > 0) next();
-        else showSecondary(secondaryIndex - 1);
         return;
       }
       if (event.key === 'Tab') {
@@ -440,24 +459,8 @@
       if (event.key.toLowerCase() === 'f') full();
       return;
     }
-    // Arrow keys always navigate whole slides, even after clicking a control.
-    if (!event.target.closest('input,textarea,select,[contenteditable=true]')) {
-      if (['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'].includes(event.key)) {
-        event.preventDefault();
-        const direction = ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1;
-        const destination = index + direction;
-        if (destination >= 0 && destination < slides.length) show(destination, direction < 0);
-        return;
-      }
-    }
-    if (event.target.closest('input,textarea,select,[contenteditable=true]')) return;
-    if (['PageDown', ' '].includes(event.key)) {
-      event.preventDefault();
-      next();
-    } else if (event.key === 'PageUp') {
-      event.preventDefault();
-      prev();
-    } else if (event.key === 'Home') {
+    if (editing) return;
+    if (event.key === 'Home') {
       show(0);
     } else if (event.key === 'End') {
       show(slides.length - 1, true);
